@@ -10,7 +10,8 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
       - name: Create local.properties
         run: |
           cat <<EOF > local.properties
@@ -24,9 +25,9 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Build Debug APK
-        run: ./gradlew :app:assembleFullDebug
+        run: ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: nuvio-tv-selfhosted
-          path: app/build/outputs/apk/full/debug/*.apk
+          path: app/build/outputs/apk/**/*.apk
